@@ -1,0 +1,16 @@
+REPORT ZTESTE01.
+
+DATA: lt_scarr TYPE STANDARD TABLE OF scarr.
+DATA: ls_scarr TYPE scarr.
+
+
+SELECT *
+  INTO TABLE lt_scarr
+  FROM scarr.
+
+LOOP AT lt_scarr INTO ls_scarr.
+
+  WRITE: ls_scarr-carrid, ls_scarr-carrname, ls_scarr-currcode.
+  NEW-LINE.
+
+ENDLOOP.
